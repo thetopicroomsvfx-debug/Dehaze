@@ -1,0 +1,107 @@
+set cut_paste_input [stack 0]
+version 17.0 v1
+push $cut_paste_input
+Group {
+ name De_Haze
+ selected true
+ xpos 7838
+ ypos 1309
+ addUserKnob {20 User l Dehaze}
+ addUserKnob {6 X2 t "Double the effect" +STARTLINE}
+ X2 true
+ addUserKnob {41 which l Mix t "Mix back original\n" T Dissolve1.which}
+ addUserKnob {2 catPath l "Model File" t "Choose aodnet_dehaze.cat for both passes."}
+}
+ Input {
+  inputs 0
+  name Input1
+  xpos -222
+  ypos 57
+ }
+ OCIOColorSpace {
+  in_colorspace scene_linear
+  out_colorspace color_picking
+  name OCIOColorSpace1
+  xpos -222
+  ypos 162
+ }
+set Ncec22000 [stack 0]
+ Dot {
+  name Dot1
+  xpos -65
+  ypos 165
+ }
+ Dot {
+  name Dot2
+  xpos -65
+  ypos 314
+ }
+push $Ncec22000
+ Inference {
+  useGPUIfAvailable false
+  modelFile \[value parent.catPath]
+  serialiseKnob {}
+  name Inference1
+  xpos -222
+  ypos 235
+ }
+ Dissolve {
+  inputs 2
+  name Dissolve1
+  xpos -222
+  ypos 305
+ }
+ Dot {
+  name Dot5
+  xpos -189
+  ypos 417
+ }
+set N42002400 [stack 0]
+ Dot {
+  name Dot3
+  xpos -40
+  ypos 420
+ }
+set N42002880 [stack 0]
+push $N42002880
+ Dot {
+  name Dot4
+  xpos 120
+  ypos 420
+ }
+ Inference {
+  useGPUIfAvailable false
+  modelFile \[value parent.catPath]
+  serialiseKnob {}
+  name Inference2
+  xpos 86
+  ypos 517
+ }
+ Dissolve {
+  inputs 2
+  which 0.5
+  name Dissolve2
+  xpos -74
+  ypos 511
+ }
+push $N42002400
+ Switch {
+  inputs 2
+  which {{parent.X2}}
+  name Switch1
+  xpos -223
+  ypos 517
+ }
+ OCIOColorSpace {
+  in_colorspace color_picking
+  out_colorspace scene_linear
+  name OCIOColorSpace2
+  xpos -223
+  ypos 585
+ }
+ Output {
+  name Output1
+  xpos -223
+  ypos 688
+ }
+end_group
