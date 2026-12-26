@@ -6,6 +6,12 @@ Reduce atmospheric haze in a single frame using AOD-Net and Nuke’s local Infer
 
 [View before and after on VFXPortal](https://vfxportal.com/tool-dehaze) · [Download v01 with both files](https://github.com/thetopicroomsvfx-debug/Dehaze/raw/refs/heads/main/dist/Dehaze-v01.zip)
 
+| Before | After · Dehaze |
+| :---: | :---: |
+| ![Red berries and trees in a foggy field](https://vfxportal.com/releases/Dehaze/before.jpg) | ![Dehazed field with stronger contrast in the trees and berries](https://vfxportal.com/releases/Dehaze/after.jpg) |
+
+Original photo courtesy of [Pixabay](https://pixabay.com/). The processed image shows the output of Dehaze. Both previews are for display only.
+
 ## Quick start
 
 1. Extract the ZIP to a stable folder accessible to the machines that will render your shot.
@@ -21,4 +27,4 @@ Check your OCIO roles. The group converts from scene_linear to color_picking and
 
 ## Credits
 
-AOD-Net by Li et al. · [PyTorch implementation and checkpoint](https://github.com/MayankSingal/PyTorch-Image-Dehazing) · Original MIT notice © 2018 SMonk. Sample images are for website display only.
+AOD-Net by Li et al. · [PyTorch implementation and checkpoint](https://github.com/MayankSingal/PyTorch-Image-Dehazing) · Original MIT notice © 2018 SMonk.
